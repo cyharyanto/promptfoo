@@ -141,11 +141,12 @@ export function isTracingEnabled(test: TestCase, testSuite?: TestSuite): boolean
   const metadataEnabled = test.metadata?.tracingEnabled === true;
   const yamlConfigEnabled = testSuite?.tracing?.enabled === true;
   const envEnabled = getEnvBool('PROMPTFOO_TRACING_ENABLED', false);
+  const introspectionEnabled = Boolean(process.env.INTROSPECTION_TOKEN);
 
-  const result = metadataEnabled || yamlConfigEnabled || envEnabled;
+  const result = metadataEnabled || yamlConfigEnabled || envEnabled || introspectionEnabled;
 
   logger.debug(
-    `[EvaluatorTracing] isTracingEnabled check: metadata=${metadataEnabled}, yamlConfig=${yamlConfigEnabled}, env=${envEnabled}, result=${result}`,
+    `[EvaluatorTracing] isTracingEnabled check: metadata=${metadataEnabled}, yamlConfig=${yamlConfigEnabled}, env=${envEnabled}, introspection=${introspectionEnabled}, result=${result}`,
   );
   return result;
 }

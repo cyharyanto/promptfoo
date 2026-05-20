@@ -499,6 +499,7 @@ export class WatsonXProvider implements ApiProvider {
       providerId: this.id(),
       maxTokens: this.options.config.maxNewTokens,
       testIndex: context?.test?.vars?.__testIdx as number | undefined,
+      testCaseId: context?.testCaseId,
       promptLabel: context?.prompt?.label,
       // W3C Trace Context for linking to evaluation trace
       traceparent: context?.traceparent,

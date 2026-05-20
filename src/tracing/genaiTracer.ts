@@ -129,6 +129,7 @@ export interface GenAISpanContext {
 
   // Promptfoo context
   evalId?: string;
+  testCaseId?: string;
   testIndex?: number;
   promptLabel?: string;
 
@@ -310,7 +311,12 @@ function buildRequestAttributes(ctx: GenAISpanContext): Attributes {
   // Promptfoo context
   if (ctx.evalId) {
     attrs[PromptfooAttributes.EVAL_ID] = ctx.evalId;
+    attrs['gen_ai.conversation.id'] = ctx.evalId;
   }
+  if (ctx.testCaseId) {
+    attrs['promptfoo.test_case_id'] = ctx.testCaseId;
+  }
+  attrs['gen_ai.agent.name'] = ctx.providerId;
   if (ctx.testIndex !== undefined) {
     attrs[PromptfooAttributes.TEST_INDEX] = ctx.testIndex;
   }

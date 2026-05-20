@@ -6,6 +6,7 @@ import { BatchSpanProcessor, NodeTracerProvider } from '@opentelemetry/sdk-trace
 import { ATTR_SERVICE_NAME, ATTR_SERVICE_VERSION } from '@opentelemetry/semantic-conventions';
 import logger from '../logger';
 import { VERSION } from '../version';
+import { getIntrospectionSpanProcessor } from './introspectionInstrumentation';
 import { LocalSpanExporter } from './localSpanExporter';
 import type { SpanProcessor } from '@opentelemetry/sdk-trace-base';
 
@@ -83,6 +84,12 @@ export function initializeOtel(config: OtelConfig): void {
 
   // Collect span processors
   const spanProcessors: SpanProcessor[] = [];
+
+  const introspectionProcessor = getIntrospectionSpanProcessor(config.serviceName);
+  if (introspectionProcessor) {
+    spanProcessors.push(introspectionProcessor);
+    logger.debug('[OtelSdk] Added Introspection span processor');
+  }
 
   // Add local exporter (writes to TraceStore/SQLite)
   if (config.localExport) {

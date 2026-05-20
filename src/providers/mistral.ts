@@ -564,6 +564,7 @@ export class MistralChatCompletionProvider implements ApiProvider {
       topP: config?.top_p,
       maxTokens: config?.max_tokens,
       testIndex: context?.test?.vars?.__testIdx as number | undefined,
+      testCaseId: context?.testCaseId,
       promptLabel: context?.prompt?.label,
       // W3C Trace Context for linking to evaluation trace
       traceparent: context?.traceparent,

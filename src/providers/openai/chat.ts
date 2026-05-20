@@ -389,6 +389,7 @@ export class OpenAiChatCompletionProvider extends OpenAiGenericProvider {
       // Promptfoo context from test case if available
       evalId: context?.evaluationId || context?.test?.metadata?.evaluationId,
       testIndex: context?.test?.vars?.__testIdx as number | undefined,
+      testCaseId: context?.testCaseId,
       promptLabel: context?.prompt?.label,
       // W3C Trace Context for linking to evaluation trace
       traceparent: context?.traceparent,

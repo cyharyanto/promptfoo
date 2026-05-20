@@ -166,6 +166,7 @@ export class OllamaCompletionProvider implements ApiProvider {
       maxTokens: this.config.num_predict,
       stopSequences: this.config.stop,
       testIndex: context?.test?.vars?.__testIdx as number | undefined,
+      testCaseId: context?.testCaseId,
       promptLabel: context?.prompt?.label,
       // W3C Trace Context for linking to evaluation trace
       traceparent: context?.traceparent,
@@ -319,6 +320,7 @@ export class OllamaChatProvider implements ApiProvider {
       maxTokens: this.config.num_predict,
       stopSequences: this.config.stop,
       testIndex: context?.test?.vars?.__testIdx as number | undefined,
+      testCaseId: context?.testCaseId,
       promptLabel: context?.prompt?.label,
       // W3C Trace Context for linking to evaluation trace
       traceparent: context?.traceparent,

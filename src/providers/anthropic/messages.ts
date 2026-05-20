@@ -203,6 +203,7 @@ export class AnthropicMessagesProvider extends AnthropicGenericProvider {
       temperature: this.config.temperature,
       // Promptfoo context from test case if available
       testIndex: context?.test?.vars?.__testIdx as number | undefined,
+      testCaseId: context?.testCaseId,
       promptLabel: context?.prompt?.label,
       // W3C Trace Context for linking to evaluation trace
       traceparent: context?.traceparent,

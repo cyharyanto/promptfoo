@@ -4471,6 +4471,7 @@ class Evaluator {
     // Check env flag, test suite level, and default test metadata
     const tracingEnabled =
       getEnvBool('PROMPTFOO_TRACING_ENABLED', false) ||
+      Boolean(process.env.INTROSPECTION_TOKEN) ||
       this.testSuite.tracing?.enabled === true ||
       (typeof this.testSuite.defaultTest === 'object' &&
         this.testSuite.defaultTest?.metadata?.tracingEnabled === true) ||

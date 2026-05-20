@@ -2168,6 +2168,7 @@ export class HttpProvider implements ApiProvider {
       model: this.url,
       providerId: this.id(),
       testIndex: context?.test?.vars?.__testIdx as number | undefined,
+      testCaseId: context?.testCaseId,
       promptLabel: context?.prompt?.label,
       // W3C Trace Context for linking to evaluation trace
       traceparent: context?.traceparent,
