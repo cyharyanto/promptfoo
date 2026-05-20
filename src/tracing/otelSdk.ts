@@ -6,6 +6,7 @@ import { BatchSpanProcessor, NodeTracerProvider } from '@opentelemetry/sdk-trace
 import { ATTR_SERVICE_NAME, ATTR_SERVICE_VERSION } from '@opentelemetry/semantic-conventions';
 import logger from '../logger';
 import { VERSION } from '../version';
+import { getIntrospectionSpanProcessor } from './introspectionInstrumentation';
 import { LocalSpanExporter } from './localSpanExporter';
 import type { SpanProcessor } from '@opentelemetry/sdk-trace-base';
 
@@ -98,6 +99,12 @@ export function initializeOtel(config: OtelConfig): void {
     });
     spanProcessors.push(new BatchSpanProcessor(otlpExporter));
     logger.debug(`[OtelSdk] Added OTLP exporter to ${config.endpoint}`);
+  }
+
+  const introspectionSpanProcessor = getIntrospectionSpanProcessor(config.serviceName);
+  if (introspectionSpanProcessor) {
+    spanProcessors.push(introspectionSpanProcessor);
+    logger.debug('[OtelSdk] Added Introspection span processor');
   }
 
   // Create trace provider with resource and span processors

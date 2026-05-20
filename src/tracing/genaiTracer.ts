@@ -21,6 +21,8 @@ export const GenAIAttributes = {
   // System identification
   SYSTEM: 'gen_ai.system',
   OPERATION_NAME: 'gen_ai.operation.name',
+  AGENT_NAME: 'gen_ai.agent.name',
+  CONVERSATION_ID: 'gen_ai.conversation.id',
 
   // Request attributes
   REQUEST_MODEL: 'gen_ai.request.model',
@@ -131,6 +133,8 @@ export interface GenAISpanContext {
   evalId?: string;
   testIndex?: number;
   promptLabel?: string;
+  agentName?: string;
+  conversationId?: string;
 
   // W3C Trace Context - for propagating trace context from evaluation
   traceparent?: string;
@@ -279,6 +283,7 @@ function buildRequestAttributes(ctx: GenAISpanContext): Attributes {
     [GenAIAttributes.SYSTEM]: ctx.system,
     [GenAIAttributes.OPERATION_NAME]: ctx.operationName,
     [GenAIAttributes.REQUEST_MODEL]: ctx.model,
+    [GenAIAttributes.AGENT_NAME]: ctx.agentName ?? ctx.providerId,
 
     // Promptfoo attributes
     [PromptfooAttributes.PROVIDER_ID]: ctx.providerId,
@@ -310,6 +315,10 @@ function buildRequestAttributes(ctx: GenAISpanContext): Attributes {
   // Promptfoo context
   if (ctx.evalId) {
     attrs[PromptfooAttributes.EVAL_ID] = ctx.evalId;
+  }
+  const conversationId = ctx.conversationId ?? ctx.evalId;
+  if (conversationId) {
+    attrs[GenAIAttributes.CONVERSATION_ID] = conversationId;
   }
   if (ctx.testIndex !== undefined) {
     attrs[PromptfooAttributes.TEST_INDEX] = ctx.testIndex;
